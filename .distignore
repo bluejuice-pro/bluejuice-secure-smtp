@@ -1,0 +1,13 @@
+# Files that are not part of the plugin ZIP / WordPress.org release.
+/.git
+/.github
+/.wordpress-org
+/bin
+/node_modules
+/dist
+.distignore
+.gitignore
+.gitattributes
+.editorconfig
+README.md
+*.zip

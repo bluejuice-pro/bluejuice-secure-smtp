@@ -1,0 +1,40 @@
+# Publishes a GitHub release to the WordPress.org plugin directory (SVN).
+# WordPress sites then receive the update through their normal (auto-)updates.
+#
+# Required repository secrets (Settings → Secrets and variables → Actions):
+#   SVN_USERNAME – your WordPress.org user name
+#   SVN_PASSWORD – the SVN password from https://profiles.wordpress.org/me/profile/edit/group/3/?screen=svn-password
+name: Deploy to WordPress.org
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that tag, plugin header and Stable tag match
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          grep -Eq "^ \* Version:[[:space:]]+${TAG}$" bluejuice-secure-smtp.php || { echo "Plugin header Version is not ${TAG}"; exit 1; }
+          grep -Eq "^Stable tag:[[:space:]]+${TAG}$" readme.txt || { echo "readme.txt Stable tag is not ${TAG}"; exit 1; }
+
+      - name: Deploy to WordPress.org
+        id: deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        with:
+          generate-zip: true
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: bluejuice-secure-smtp
+
+      - name: Attach the ZIP to the GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.deploy.outputs.zip-path }}

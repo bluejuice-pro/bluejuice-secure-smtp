@@ -1,0 +1,942 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Bluejuice Secure SMTP 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bluejuice-secure-smtp\n"
+"POT-Creation-Date: 2026-11-30 16:34+0000\n"
+"PO-Revision-Date: 2026-11-30 16:35+0000\n"
+"Last-Translator: Bluejuice\n"
+"Language-Team: Lithuanian\n"
+"Language: lt_LT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && (n % 100 < 11 || n % 100 > 19)) ? 0 : ((n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19)) ? 1 : 2);\n"
+"X-Domain: bluejuice-secure-smtp\n"
+
+#. Author URI of the plugin
+msgid "https://bluejuice.pro/"
+msgstr "https://bluejuice.pro/"
+
+#. Author of the plugin
+msgid "Bluejuice"
+msgstr "Bluejuice"
+
+#. Description of the plugin
+msgid ""
+"Sends WordPress email through any SMTP server (Microsoft 365, Outlook.com, "
+"Gmail, Google Workspace, iCloud, Zoho, your own mail server) using only TLS-"
+"protected PLAIN/LOGIN or OAuth 2.0 authentication. CRAM-MD5 is never used."
+msgstr ""
+"Siunčia WordPress laiškus per bet kurį SMTP serverį (Microsoft 365, "
+"Outlook.com, Gmail, Google Workspace, iCloud, Zoho, nuosavą pašto serverį), "
+"naudodamas tik TLS apsaugotą PLAIN/LOGIN arba OAuth 2.0 autentifikavimą. "
+"CRAM-MD5 niekada nenaudojamas."
+
+#. Plugin URI of the plugin
+msgid "https://github.com/bluejuice-pro/bluejuice-secure-smtp"
+msgstr "https://github.com/bluejuice-pro/bluejuice-secure-smtp"
+
+#. Plugin Name of the plugin
+msgid "Bluejuice Secure SMTP"
+msgstr "Bluejuice Secure SMTP"
+
+#: includes/enums.php:27
+msgid "STARTTLS (usually port 587)"
+msgstr "STARTTLS (dažniausiai 587 prievadas)"
+
+#: includes/enums.php:28
+msgid "SSL/TLS (usually port 465)"
+msgstr "SSL/TLS (dažniausiai 465 prievadas)"
+
+#: includes/enums.php:29
+msgid "None – local relay without authentication only"
+msgstr "Nėra – tik vietinis perdavimas be autentifikavimo"
+
+#: includes/enums.php:59
+msgid "User name and password (PLAIN/LOGIN over TLS)"
+msgstr "Naudotojo vardas ir slaptažodis (PLAIN/LOGIN per TLS)"
+
+#: includes/enums.php:60
+msgid "OAuth 2.0 – Microsoft 365 / Outlook.com"
+msgstr "OAuth 2.0 – Microsoft 365 / Outlook.com"
+
+#: includes/enums.php:61
+msgid "OAuth 2.0 – Google / Gmail"
+msgstr "OAuth 2.0 – Google / Gmail"
+
+#: includes/enums.php:62
+msgid "No authentication (local relay only)"
+msgstr "Be autentifikavimo (tik vietinis perdavimas)"
+
+#: includes/enums.php:89
+msgid "Automatic (LOGIN or PLAIN, whichever the server offers)"
+msgstr "Automatinis (LOGIN arba PLAIN – kurį siūlo serveris)"
+
+#: includes/class-settings.php:382
+msgid ""
+"\"No authentication\" is only allowed for a local relay (localhost). "
+"Authentication was switched to user name and password."
+msgstr ""
+"„Be autentifikavimo“ leidžiama tik vietiniam perdavimui (localhost). "
+"Autentifikavimas pakeistas į naudotojo vardą ir slaptažodį."
+
+#: includes/class-settings.php:392
+msgid ""
+"Credentials are never sent over an unencrypted connection. Encryption was "
+"switched to STARTTLS."
+msgstr ""
+"Prisijungimo duomenys niekada nesiunčiami nešifruotu ryšiu. Šifravimas "
+"pakeistas į STARTTLS."
+
+#: includes/class-settings.php:400
+msgid ""
+"The From address differs from the mailbox. Microsoft and Google only allow "
+"it if the mailbox has \"Send as\" permission for that address."
+msgstr ""
+"Siuntėjo (From) adresas skiriasi nuo pašto dėžutės. Microsoft ir Google tai "
+"leidžia tik tada, kai dėžutė turi teisę „Siųsti kaip“ (Send as) šiuo adresu."
+
+#: includes/class-oauth.php:59 includes/class-oauth.php:188
+#: includes/class-tester.php:53 includes/class-admin.php:229
+#: includes/class-admin.php:242 includes/class-auto-updates.php:61
+msgid "You are not allowed to do this."
+msgstr "Jums neleidžiama to daryti."
+
+#: includes/class-oauth.php:120
+msgid ""
+"Your WordPress session has expired. Log in and connect the mailbox again."
+msgstr ""
+"Jūsų WordPress sesija baigėsi. Prisijunkite ir susiekite pašto dėžutę iš "
+"naujo."
+
+#: includes/class-oauth.php:161
+msgid ""
+"The provider did not return a refresh token. Remove the app from your "
+"account's connected apps and connect again."
+msgstr ""
+"Paslaugų teikėjas negrąžino atnaujinimo žetono (refresh token). Pašalinkite "
+"programėlę iš paskyros susietų programėlių sąrašo ir susiekite iš naujo."
+
+#: includes/class-oauth.php:203
+msgid ""
+"The mailbox is not connected with OAuth 2.0. Open Settings → Bluejuice "
+"Secure SMTP and click \"Connect\"."
+msgstr ""
+"Pašto dėžutė nesusieta per OAuth 2.0. Atidarykite Nustatymai → Secure SMTP "
+"ir spustelėkite „Susieti“."
+
+#: includes/class-oauth.php:206
+msgid ""
+"The OAuth 2.0 connection was revoked or expired. Connect the mailbox again."
+msgstr ""
+"OAuth 2.0 ryšys atšauktas arba nebegalioja. Susiekite pašto dėžutę iš naujo."
+
+#: includes/class-oauth.php:216
+msgid ""
+"The stored refresh token cannot be read (were the WordPress salts changed?)."
+" Connect the mailbox again."
+msgstr ""
+"Nepavyksta perskaityti išsaugoto atnaujinimo žetono (ar buvo pakeisti "
+"WordPress „salts“?). Susiekite pašto dėžutę iš naujo."
+
+#. translators: %d: HTTP status code.
+#: includes/class-oauth.php:317
+#, php-format
+msgid "Unexpected response from the token endpoint (HTTP %d)."
+msgstr "Netikėtas žetonų serverio atsakymas (HTTP %d)."
+
+#. translators: %d: HTTP status code.
+#: includes/class-oauth.php:327
+#, php-format
+msgid "The token endpoint did not return an access token (HTTP %d)."
+msgstr "Žetonų serveris negrąžino prieigos žetono (HTTP %d)."
+
+#: includes/class-tester.php:61
+msgid "Enter and save the SMTP host first."
+msgstr "Pirmiausia įveskite ir išsaugokite SMTP serverį."
+
+#: includes/class-tester.php:65
+msgid "Enter a valid recipient address."
+msgstr "Įveskite tinkamą gavėjo adresą."
+
+#: includes/class-tester.php:99
+msgid "Could not connect or authenticate."
+msgstr "Nepavyko prisijungti arba autentifikuotis."
+
+#. translators: %s: site name.
+#: includes/class-tester.php:133
+#, php-format
+msgid "Bluejuice Secure SMTP test from %s"
+msgstr "Bluejuice Secure SMTP bandomasis laiškas iš %s"
+
+#. translators: 1: site URL, 2: SMTP host, 3: port, 4: authentication method,
+#. 5: date and time.
+#: includes/class-tester.php:138
+#, php-format
+msgid ""
+"This test email was sent by Bluejuice Secure SMTP.\n"
+"\n"
+"Site: %1$s\n"
+"SMTP server: %2$s:%3$d\n"
+"Authentication: %4$s\n"
+"Time: %5$s\n"
+"\n"
+"If you can read this, email delivery works."
+msgstr ""
+"Šį bandomąjį laišką išsiuntė Bluejuice Secure SMTP.\n"
+"\n"
+"Svetainė: %1$s\n"
+"SMTP serveris: %2$s:%3$d\n"
+"Autentifikavimas: %4$s\n"
+"Laikas: %5$s\n"
+"\n"
+"Jei matote šį laišką, el. pašto siuntimas veikia."
+
+#: includes/class-tester.php:160
+msgid "Sending failed."
+msgstr "Išsiųsti nepavyko."
+
+#: includes/class-admin.php:79
+msgid "Secure SMTP"
+msgstr "Secure SMTP"
+
+#: includes/class-admin.php:96 includes/class-admin.php:258
+msgid "Settings"
+msgstr "Nustatymai"
+
+#: includes/class-admin.php:128
+msgid "Copied"
+msgstr "Nukopijuota"
+
+#: includes/class-admin.php:146
+msgid ""
+"Emails sent by this site are delivered through the SMTP server configured by"
+" the site administrator. For troubleshooting, the site keeps a delivery log "
+"with the date, recipients, subject and delivery status of each email for a "
+"limited time (30 days by default). Message contents are not stored."
+msgstr ""
+"Šios svetainės laiškai siunčiami per svetainės administratoriaus nustatytą "
+"SMTP serverį. Trikčių šalinimui svetainė ribotą laiką (numatytai 30 dienų) "
+"saugo siuntimo žurnalą: kiekvieno laiško datą, gavėjus, temą ir pristatymo "
+"būseną. Laiškų turinys nesaugomas."
+
+#: includes/class-admin.php:170
+msgid "Bluejuice Secure SMTP: the last email could not be delivered."
+msgstr "Bluejuice Secure SMTP: paskutinio laiško pristatyti nepavyko."
+
+#: includes/class-admin.php:173
+msgid "Open the log"
+msgstr "Atidaryti žurnalą"
+
+#: includes/class-admin.php:181
+msgid "Bluejuice Secure SMTP:"
+msgstr "Bluejuice Secure SMTP:"
+
+#: includes/class-admin.php:182
+msgid ""
+"the OAuth 2.0 connection must be renewed, otherwise no email can be sent."
+msgstr "OAuth 2.0 ryšį reikia atnaujinti, kitaip laiškai nebus siunčiami."
+
+#: includes/class-admin.php:184
+msgid "Reconnect"
+msgstr "Susieti iš naujo"
+
+#: includes/class-admin.php:200
+msgid "Bluejuice Secure SMTP is active."
+msgstr "Bluejuice Secure SMTP įjungtas."
+
+#: includes/class-admin.php:201
+msgid ""
+"Connect your mail server and, if you like, let WordPress install updates of "
+"this plugin automatically."
+msgstr ""
+"Prijunkite pašto serverį ir, jei norite, leiskite WordPress automatiškai "
+"diegti šio įskiepio atnaujinimus."
+
+#: includes/class-admin.php:204
+msgid "Configure"
+msgstr "Konfigūruoti"
+
+#: includes/class-admin.php:211 includes/class-admin.php:856
+msgid "Enable automatic updates"
+msgstr "Įjungti automatinius atnaujinimus"
+
+#: includes/class-admin.php:217
+msgid "Dismiss"
+msgstr "Paslėpti"
+
+#: includes/class-admin.php:259
+msgid "Test"
+msgstr "Testas"
+
+#: includes/class-admin.php:260 includes/class-admin.php:436
+msgid "Log"
+msgstr "Žurnalas"
+
+#: includes/class-admin.php:261 includes/class-admin.php:753
+msgid "Status"
+msgstr "Būsena"
+
+#: includes/class-admin.php:269
+msgid "Secondary menu"
+msgstr "Antrinis meniu"
+
+#: includes/class-admin.php:300
+msgid "The mailbox is connected. Send a test email to confirm."
+msgstr "Pašto dėžutė susieta. Išsiųskite bandomąjį laišką patikrinimui."
+
+#. translators: 1: signed-in account, 2: mailbox address from the settings.
+#: includes/class-admin.php:305
+#, php-format
+msgid ""
+"Connected, but you signed in as %1$s while the mailbox in the settings is "
+"%2$s. Sending will fail unless that account may send as this mailbox."
+msgstr ""
+"Susieta, tačiau prisijungėte kaip %1$s, o nustatymuose nurodyta pašto dėžutė"
+" yra %2$s. Siuntimas nepavyks, jei ši paskyra neturi teisės siųsti šios "
+"dėžutės vardu."
+
+#: includes/class-admin.php:310
+msgid "The OAuth 2.0 connection was removed."
+msgstr "OAuth 2.0 ryšys pašalintas."
+
+#. translators: %s: error returned by the provider.
+#: includes/class-admin.php:312
+#, php-format
+msgid "Authorization was cancelled or denied: %s"
+msgstr "Autorizacija atšaukta arba atmesta: %s"
+
+#. translators: %s: error message.
+#: includes/class-admin.php:314
+#, php-format
+msgid "Connecting the mailbox failed: %s"
+msgstr "Nepavyko susieti pašto dėžutės: %s"
+
+#: includes/class-admin.php:315
+msgid ""
+"The authorization request expired or was started in another browser session."
+" Please try again."
+msgstr ""
+"Autorizacijos užklausa nebegalioja arba buvo pradėta kitoje naršyklės "
+"sesijoje. Bandykite dar kartą."
+
+#: includes/class-admin.php:316
+msgid ""
+"The OAuth settings changed during authorization. Save the settings and "
+"connect again."
+msgstr ""
+"Autorizacijos metu pasikeitė OAuth nustatymai. Išsaugokite nustatymus ir "
+"susiekite iš naujo."
+
+#: includes/class-admin.php:317
+msgid ""
+"Save the mailbox address, client ID and client secret before connecting."
+msgstr ""
+"Prieš susiedami išsaugokite pašto dėžutės adresą, kliento ID ir kliento "
+"slaptąjį raktą."
+
+#: includes/class-admin.php:318
+msgid "Select an OAuth 2.0 authentication method and save the settings first."
+msgstr ""
+"Pirmiausia pasirinkite OAuth 2.0 autentifikavimo būdą ir išsaugokite "
+"nustatymus."
+
+#: includes/class-admin.php:319
+msgid "The log was cleared."
+msgstr "Žurnalas išvalytas."
+
+#: includes/class-admin.php:320
+msgid "Automatic updates are enabled for Bluejuice Secure SMTP."
+msgstr "Bluejuice Secure SMTP automatiniai atnaujinimai įjungti."
+
+#: includes/class-admin.php:321
+msgid "Automatic updates are disabled for Bluejuice Secure SMTP."
+msgstr "Bluejuice Secure SMTP automatiniai atnaujinimai išjungti."
+
+#: includes/class-admin.php:343
+msgid "Mail server"
+msgstr "Pašto serveris"
+
+#: includes/class-admin.php:346
+msgid "Provider"
+msgstr "Paslaugų teikėjas"
+
+#: includes/class-admin.php:357
+msgid "SMTP host"
+msgstr "SMTP serveris"
+
+#: includes/class-admin.php:358
+msgid "Port"
+msgstr "Prievadas"
+
+#: includes/class-admin.php:361
+msgid "Encryption"
+msgstr "Šifravimas"
+
+#: includes/class-admin.php:369
+msgid ""
+"Only TLS 1.2 and TLS 1.3 are accepted and the server certificate is always "
+"verified."
+msgstr ""
+"Leidžiami tik TLS 1.2 ir TLS 1.3, o serverio sertifikatas tikrinamas visada."
+
+#: includes/class-admin.php:374 includes/class-admin.php:821
+msgid "Authentication"
+msgstr "Autentifikavimas"
+
+#: includes/class-admin.php:377 includes/class-admin.php:380
+msgid "Method"
+msgstr "Būdas"
+
+#: includes/class-admin.php:389
+msgid ""
+"CRAM-MD5 and DIGEST-MD5 are never used. Passwords and tokens are sent only "
+"inside an encrypted TLS connection."
+msgstr ""
+"CRAM-MD5 ir DIGEST-MD5 niekada nenaudojami. Slaptažodžiai ir žetonai "
+"siunčiami tik šifruotu TLS ryšiu."
+
+#: includes/class-admin.php:392
+msgid "User name / mailbox"
+msgstr "Naudotojo vardas / pašto dėžutė"
+
+#: includes/class-admin.php:393
+msgid "Password"
+msgstr "Slaptažodis"
+
+#: includes/class-admin.php:395
+msgid "Mechanism"
+msgstr "Mechanizmas"
+
+#: includes/class-admin.php:406
+msgid "Client ID"
+msgstr "Kliento ID"
+
+#: includes/class-admin.php:407
+msgid "Client secret"
+msgstr "Kliento slaptasis raktas"
+
+#: includes/class-admin.php:408
+msgid "Tenant"
+msgstr "Nuomininkas (tenant)"
+
+#: includes/class-admin.php:408
+msgid "common, organizations, consumers, or your directory (tenant) ID."
+msgstr "common, organizations, consumers arba jūsų katalogo (tenant) ID."
+
+#: includes/class-admin.php:411
+msgid "Redirect URI"
+msgstr "Peradresavimo URI"
+
+#: includes/class-admin.php:414
+msgid "Copy"
+msgstr "Kopijuoti"
+
+#: includes/class-admin.php:415
+msgid ""
+"Register exactly this address as a \"Web\" redirect URI in your app "
+"registration."
+msgstr ""
+"Programėlės registracijoje šį adresą tiksliai įrašykite kaip „Web“ "
+"peradresavimo URI."
+
+#: includes/class-admin.php:419
+msgid "Connection"
+msgstr "Ryšys"
+
+#: includes/class-admin.php:425
+msgid "Sender"
+msgstr "Siuntėjas"
+
+#: includes/class-admin.php:428
+msgid "From email"
+msgstr "Siuntėjo el. paštas"
+
+#: includes/class-admin.php:428
+msgid ""
+"Leave empty to use the mailbox address. Most providers reject other "
+"addresses unless the mailbox may send as them."
+msgstr ""
+"Palikite tuščią, kad būtų naudojamas pašto dėžutės adresas. Dauguma paslaugų"
+" teikėjų atmeta kitus adresus, nebent dėžutė turi teisę jais siųsti."
+
+#: includes/class-admin.php:429
+msgid "Force From email"
+msgstr "Priverstinis siuntėjo el. paštas"
+
+#: includes/class-admin.php:429
+msgid ""
+"Use this address for all emails, even if another plugin sets a different "
+"one."
+msgstr ""
+"Naudoti šį adresą visiems laiškams, net jei kitas įskiepis nustato kitokį."
+
+#: includes/class-admin.php:430
+msgid "From name"
+msgstr "Siuntėjo vardas"
+
+#: includes/class-admin.php:431
+msgid "Force From name"
+msgstr "Priverstinis siuntėjo vardas"
+
+#: includes/class-admin.php:431
+msgid "Use this name for all emails."
+msgstr "Naudoti šį vardą visiems laiškams."
+
+#: includes/class-admin.php:432
+msgid "Return-Path"
+msgstr "Return-Path"
+
+#: includes/class-admin.php:432
+msgid ""
+"Set the Return-Path (envelope sender) to the From address, so bounces reach "
+"the mailbox."
+msgstr ""
+"Nustatyti Return-Path (voko siuntėją) pagal siuntėjo adresą, kad grįžę "
+"laiškai pasiektų pašto dėžutę."
+
+#: includes/class-admin.php:439
+msgid "Delivery log"
+msgstr "Siuntimo žurnalas"
+
+#: includes/class-admin.php:439
+msgid ""
+"Keep date, recipients, subject and status of each email. Message contents "
+"are never stored."
+msgstr ""
+"Saugoti kiekvieno laiško datą, gavėjus, temą ir būseną. Laiškų turinys "
+"niekada nesaugomas."
+
+#: includes/class-admin.php:440
+msgid "Keep log for (days)"
+msgstr "Žurnalo saugojimas (dienomis)"
+
+#: includes/class-admin.php:494
+msgid "Saved – leave empty to keep"
+msgstr "Išsaugota – palikite tuščią, kad nepasikeistų"
+
+#: includes/class-admin.php:497
+msgid "Delete the saved value"
+msgstr "Ištrinti išsaugotą reikšmę"
+
+#: includes/class-admin.php:499
+msgid "Stored encrypted. You can also define it in wp-config.php."
+msgstr "Saugoma užšifruota. Taip pat galite apibrėžti wp-config.php faile."
+
+#. translators: %s: constant name.
+#: includes/class-admin.php:539
+#, php-format
+msgid "Defined in wp-config.php (%s)."
+msgstr "Apibrėžta wp-config.php faile (%s)."
+
+#: includes/class-admin.php:556 includes/class-admin.php:822
+msgid "Connected"
+msgstr "Susieta"
+
+#. translators: %s: date and time.
+#: includes/class-admin.php:563
+#, php-format
+msgid "since %s"
+msgstr "nuo %s"
+
+#: includes/class-admin.php:569 includes/class-admin.php:822
+msgid "Reconnect required"
+msgstr "Reikia susieti iš naujo"
+
+#: includes/class-admin.php:571 includes/class-admin.php:822
+msgid "Not connected"
+msgstr "Nesusieta"
+
+#: includes/class-admin.php:582
+msgid "Connect again"
+msgstr "Susieti dar kartą"
+
+#: includes/class-admin.php:582
+msgid "Connect"
+msgstr "Susieti"
+
+#: includes/class-admin.php:585
+msgid ""
+"Save the mailbox address, client ID and client secret, then click Connect."
+msgstr ""
+"Išsaugokite pašto dėžutės adresą, kliento ID ir kliento slaptąjį raktą, tada"
+" spustelėkite „Susieti“."
+
+#: includes/class-admin.php:591
+msgid "Disconnect"
+msgstr "Atsieti"
+
+#: includes/class-admin.php:603
+msgid "How to create the Microsoft app (Entra ID)"
+msgstr "Kaip sukurti Microsoft programėlę (Entra ID)"
+
+#: includes/class-admin.php:605
+msgid ""
+"Open entra.microsoft.com → Applications → App registrations → New "
+"registration."
+msgstr ""
+"Atidarykite entra.microsoft.com → Applications → App registrations → New "
+"registration."
+
+#: includes/class-admin.php:606
+msgid ""
+"Supported account types: your organization only (use your tenant ID above), "
+"any organization (\"organizations\") or including personal accounts "
+"(\"common\"; required for Outlook.com)."
+msgstr ""
+"Supported account types: tik jūsų organizacija (aukščiau nurodykite tenant "
+"ID), bet kuri organizacija („organizations“) arba kartu su asmeninėmis "
+"paskyromis („common“; būtina Outlook.com)."
+
+#: includes/class-admin.php:607
+msgid "Redirect URI: platform \"Web\", paste the Redirect URI shown above."
+msgstr ""
+"Redirect URI: platforma „Web“, įklijuokite aukščiau rodomą peradresavimo "
+"URI."
+
+#: includes/class-admin.php:608
+msgid ""
+"API permissions → Add → APIs my organization uses → Office 365 Exchange "
+"Online → Delegated → SMTP.Send. Also add Microsoft Graph → offline_access, "
+"openid and email. Grant admin consent if required."
+msgstr ""
+"API permissions → Add → APIs my organization uses → Office 365 Exchange "
+"Online → Delegated → SMTP.Send. Taip pat pridėkite Microsoft Graph → "
+"offline_access, openid ir email. Jei reikia, suteikite administratoriaus "
+"sutikimą (admin consent)."
+
+#: includes/class-admin.php:609
+msgid ""
+"Certificates & secrets → New client secret. Copy the secret value (not the "
+"ID) and the Application (client) ID into the fields above, save, then click "
+"Connect."
+msgstr ""
+"Certificates & secrets → New client secret. Nukopijuokite slaptojo rakto "
+"reikšmę (ne ID) ir Application (client) ID į aukščiau esančius laukus, "
+"išsaugokite ir spustelėkite „Susieti“."
+
+#: includes/class-admin.php:610
+msgid ""
+"Microsoft 365 only: enable \"Authenticated SMTP\" for the mailbox (admin "
+"center → Users → Mail → Manage email apps)."
+msgstr ""
+"Tik Microsoft 365: pašto dėžutei įjunkite „Authenticated SMTP“ (admin center"
+" → Users → Mail → Manage email apps)."
+
+#: includes/class-admin.php:612
+msgid ""
+"Client secrets expire (at most after 24 months). Create a new one before it "
+"expires and paste it here."
+msgstr ""
+"Kliento slaptieji raktai baigia galioti (ne vėliau kaip po 24 mėnesių). "
+"Prieš baigiantis galiojimui sukurkite naują ir įklijuokite čia."
+
+#: includes/class-admin.php:615
+msgid "How to create the Google app (Google Cloud)"
+msgstr "Kaip sukurti Google programėlę (Google Cloud)"
+
+#: includes/class-admin.php:617
+msgid ""
+"Open console.cloud.google.com, create or select a project and enable the "
+"Gmail API."
+msgstr ""
+"Atidarykite console.cloud.google.com, sukurkite arba pasirinkite projektą ir"
+" įjunkite Gmail API."
+
+#: includes/class-admin.php:618
+msgid ""
+"Google Auth Platform → Branding/Audience: Google Workspace can use "
+"\"Internal\". For a personal Gmail account choose \"External\" and publish "
+"the app (\"In production\"); in \"Testing\" mode tokens expire after 7 days."
+msgstr ""
+"Google Auth Platform → Branding/Audience: Google Workspace gali naudoti "
+"„Internal“. Asmeninei Gmail paskyrai pasirinkite „External“ ir paskelbkite "
+"programėlę („In production“); „Testing“ režime žetonai nustoja galioti po 7 "
+"dienų."
+
+#: includes/class-admin.php:619
+msgid ""
+"Clients → Create client → Web application. Add the Redirect URI shown above "
+"under \"Authorized redirect URIs\"."
+msgstr ""
+"Clients → Create client → Web application. Aukščiau rodomą peradresavimo URI"
+" pridėkite prie „Authorized redirect URIs“."
+
+#: includes/class-admin.php:620
+msgid ""
+"Copy the client ID and client secret into the fields above, save, then click"
+" Connect."
+msgstr ""
+"Nukopijuokite kliento ID ir kliento slaptąjį raktą į aukščiau esančius "
+"laukus, išsaugokite ir spustelėkite „Susieti“."
+
+#: includes/class-admin.php:638
+msgid "Send to"
+msgstr "Siųsti kam"
+
+#: includes/class-admin.php:643
+msgid "Send test email"
+msgstr "Siųsti bandomąjį laišką"
+
+#: includes/class-admin.php:644
+msgid "Test connection only"
+msgstr "Tikrinti tik ryšį"
+
+#: includes/class-admin.php:657
+msgid "Connection and authentication succeeded."
+msgstr "Prisijungimas ir autentifikavimas pavyko."
+
+#: includes/class-admin.php:657
+msgid "The test email was accepted by the SMTP server."
+msgstr "SMTP serveris priėmė bandomąjį laišką."
+
+#: includes/class-admin.php:659
+msgid "The test failed."
+msgstr "Testas nepavyko."
+
+#: includes/class-admin.php:669
+msgid "TLS"
+msgstr "TLS"
+
+#: includes/class-admin.php:678
+msgid "Mechanisms offered by the server"
+msgstr "Serverio siūlomi mechanizmai"
+
+#: includes/class-admin.php:692
+msgid "never used"
+msgstr "niekada nenaudojamas"
+
+#: includes/class-admin.php:699
+msgid "Time"
+msgstr "Laikas"
+
+#: includes/class-admin.php:706
+msgid "SMTP transcript (passwords and tokens hidden)"
+msgstr "SMTP pokalbio įrašas (slaptažodžiai ir žetonai paslėpti)"
+
+#: includes/class-admin.php:719
+msgid "The delivery log is turned off in the settings."
+msgstr "Siuntimo žurnalas išjungtas nustatymuose."
+
+#: includes/class-admin.php:731
+msgid "All"
+msgstr "Visi"
+
+#: includes/class-admin.php:732 includes/class-admin.php:768
+msgid "Sent"
+msgstr "Išsiųsta"
+
+#: includes/class-admin.php:733 includes/class-admin.php:770
+#: includes/class-admin.php:824
+msgid "Failed"
+msgstr "Nepavyko"
+
+#: includes/class-admin.php:752
+msgid "Date"
+msgstr "Data"
+
+#: includes/class-admin.php:754
+msgid "Recipients"
+msgstr "Gavėjai"
+
+#: includes/class-admin.php:755
+msgid "Subject"
+msgstr "Tema"
+
+#: includes/class-admin.php:756
+msgid "Error"
+msgstr "Klaida"
+
+#: includes/class-admin.php:761
+msgid "No entries yet."
+msgstr "Įrašų dar nėra."
+
+#: includes/class-admin.php:799
+msgid "Clear log"
+msgstr "Išvalyti žurnalą"
+
+#: includes/class-admin.php:814
+msgid "Plugin version"
+msgstr "Įskiepio versija"
+
+#: includes/class-admin.php:815
+msgid "WordPress"
+msgstr "WordPress"
+
+#: includes/class-admin.php:816
+msgid "PHP"
+msgstr "PHP"
+
+#: includes/class-admin.php:817
+msgid "OpenSSL"
+msgstr "OpenSSL"
+
+#: includes/class-admin.php:817
+msgid "not available"
+msgstr "nepasiekiama"
+
+#: includes/class-admin.php:818
+msgid "Email transport"
+msgstr "El. pašto siuntimo būdas"
+
+#: includes/class-admin.php:820
+msgid "PHP mail() – the plugin is not configured yet"
+msgstr "PHP mail() – įskiepis dar nesukonfigūruotas"
+
+#: includes/class-admin.php:822
+msgid "OAuth 2.0"
+msgstr "OAuth 2.0"
+
+#: includes/class-admin.php:823
+msgid "Last delivery"
+msgstr "Paskutinis siuntimas"
+
+#: includes/class-admin.php:825
+msgid "No recent failures"
+msgstr "Pastaruoju metu klaidų nėra"
+
+#: includes/class-admin.php:826
+msgid "wp-config.php constants"
+msgstr "wp-config.php konstantos"
+
+#: includes/class-admin.php:837
+msgid "Automatic updates"
+msgstr "Automatiniai atnaujinimai"
+
+#: includes/class-admin.php:838
+msgid ""
+"Updates are published on WordPress.org. When automatic updates are on, "
+"WordPress installs new versions of this plugin by itself."
+msgstr ""
+"Atnaujinimai skelbiami WordPress.org. Kai automatiniai atnaujinimai įjungti,"
+" WordPress pats įdiegia naujas šio įskiepio versijas."
+
+#: includes/class-admin.php:840
+msgid ""
+"Automatic plugin updates are disabled on this site (by a constant, a filter "
+"or the host)."
+msgstr ""
+"Automatiniai įskiepių atnaujinimai šioje svetainėje išjungti (konstanta, "
+"filtru arba prieglobos paslaugų teikėjo)."
+
+#: includes/class-admin.php:844
+msgid "Enabled"
+msgstr "Įjungta"
+
+#: includes/class-admin.php:846
+msgid "Disabled"
+msgstr "Išjungta"
+
+#: includes/class-admin.php:856
+msgid "Disable automatic updates"
+msgstr "Išjungti automatinius atnaujinimus"
+
+#: includes/class-admin.php:870
+msgid "Other SMTP plugins"
+msgstr "Kiti SMTP įskiepiai"
+
+#. translators: %s: plugin names.
+#: includes/class-admin.php:876
+#, php-format
+msgid ""
+"These active plugins also change how email is sent and may override this "
+"plugin: %s. Deactivate them."
+msgstr ""
+"Šie aktyvūs įskiepiai taip pat keičia laiškų siuntimą ir gali perrašyti šio "
+"įskiepio nustatymus: %s. Išjunkite juos."
+
+#: includes/class-providers.php:28
+msgid "Other SMTP server (Plesk, cPanel, own mail server)"
+msgstr "Kitas SMTP serveris (Plesk, cPanel, nuosavas pašto serveris)"
+
+#: includes/class-providers.php:34
+msgid ""
+"Use the host name that matches the mail server certificate (often the server"
+" host name, not mail.yourdomain). Certificates are always verified."
+msgstr ""
+"Naudokite serverio pavadinimą, atitinkantį pašto serverio sertifikatą "
+"(dažnai tai serverio pavadinimas, o ne mail.jūsųdomenas). Sertifikatai "
+"tikrinami visada."
+
+#: includes/class-providers.php:37
+msgid "Microsoft 365 / Exchange Online"
+msgstr "Microsoft 365 / Exchange Online"
+
+#: includes/class-providers.php:44
+msgid ""
+"Microsoft disables password (basic) authentication for SMTP by default at "
+"the end of December 2026. Use OAuth 2.0. \"Authenticated SMTP\" must be "
+"enabled for the mailbox in the Microsoft 365 admin center."
+msgstr ""
+"Microsoft 2026 m. gruodžio pabaigoje pagal nutylėjimą išjungia SMTP "
+"autentifikavimą slaptažodžiu (basic). Naudokite OAuth 2.0. Microsoft 365 "
+"administravimo centre pašto dėžutei turi būti įjungtas „Authenticated SMTP“."
+
+#: includes/class-providers.php:47
+msgid "Outlook.com / Hotmail (personal)"
+msgstr "Outlook.com / Hotmail (asmeninė)"
+
+#: includes/class-providers.php:54
+msgid ""
+"Personal Microsoft accounts accept only OAuth 2.0 for SMTP; passwords and "
+"app passwords are rejected."
+msgstr ""
+"Asmeninės Microsoft paskyros SMTP priima tik OAuth 2.0; slaptažodžiai ir "
+"programėlių slaptažodžiai atmetami."
+
+#: includes/class-providers.php:57
+msgid "Gmail / Google Workspace"
+msgstr "Gmail / Google Workspace"
+
+#: includes/class-providers.php:63
+msgid ""
+"With a password, use a Google app password (requires 2-Step Verification). "
+"Your normal Google password does not work. OAuth 2.0 is also supported."
+msgstr ""
+"Naudodami slaptažodį įveskite Google programėlės slaptažodį (reikalingas "
+"patvirtinimas dviem veiksmais). Įprastas Google slaptažodis neveikia. Taip "
+"pat palaikomas OAuth 2.0."
+
+#: includes/class-providers.php:66
+msgid "iCloud Mail"
+msgstr "iCloud Mail"
+
+#: includes/class-providers.php:72
+msgid ""
+"Use an app-specific password created at account.apple.com. The user name is "
+"your full iCloud email address."
+msgstr ""
+"Naudokite programėlei skirtą slaptažodį, sukurtą account.apple.com. "
+"Naudotojo vardas – visas jūsų iCloud el. pašto adresas."
+
+#: includes/class-providers.php:75
+msgid "Zoho Mail (EU data centre)"
+msgstr "Zoho Mail (ES duomenų centras)"
+
+#: includes/class-providers.php:81
+msgid ""
+"If two-factor authentication is on, create an application-specific password "
+"in Zoho."
+msgstr ""
+"Jei įjungtas dviejų veiksnių autentifikavimas, sukurkite Zoho programėlei "
+"skirtą slaptažodį."
+
+#: includes/class-providers.php:84
+msgid "Yahoo Mail"
+msgstr "Yahoo Mail"
+
+#: includes/class-providers.php:90
+msgid "Generate an app password in your Yahoo account security settings."
+msgstr ""
+"Sugeneruokite programėlės slaptažodį Yahoo paskyros saugos nustatymuose."
+
+#. translators: 1: required PHP version, 2: current PHP version.
+#: bluejuice-secure-smtp.php:43
+#, php-format
+msgid ""
+"Bluejuice Secure SMTP requires PHP %1$s or newer. This site runs PHP %2$s, "
+"so the plugin is inactive."
+msgstr ""
+"Bluejuice Secure SMTP reikalinga PHP %1$s arba naujesnė versija. Ši svetainė"
+" veikia su PHP %2$s, todėl įskiepis neaktyvus."
