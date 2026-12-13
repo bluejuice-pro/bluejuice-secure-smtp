@@ -1,5 +1,5 @@
 === Bluejuice Secure SMTP ===
-Contributors: bluejuice
+Contributors: bluejuicepro
 Tags: smtp, email, oauth, wp mail, security
 Requires at least: 7.1
 Tested up to: 7.2
