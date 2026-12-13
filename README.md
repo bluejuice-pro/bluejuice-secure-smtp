@@ -39,7 +39,10 @@ Translations: update `languages/bluejuice-secure-smtp-lt_LT.po` (e.g. with Poedi
 
 The **Deploy to WordPress.org** workflow copies the release to the WordPress.org SVN repository and attaches the ZIP to the GitHub release. WordPress sites with automatic updates enabled install it within about 12 hours; all other sites show the usual update notice.
 
-Repository secrets needed once: `SVN_USERNAME` (WordPress.org user name) and `SVN_PASSWORD` (the separate SVN password from your WordPress.org profile → Account & Security).
+Set up once, after the plugin has been approved on WordPress.org (Settings → Secrets and variables → Actions):
+
+- secrets `SVN_USERNAME` (WordPress.org user name) and `SVN_PASSWORD` (the separate SVN password from your WordPress.org profile → Account & Security);
+- variable `WPORG_DEPLOY` = `true`. Until it is set, the WordPress.org workflows are skipped.
 
 ## License
 

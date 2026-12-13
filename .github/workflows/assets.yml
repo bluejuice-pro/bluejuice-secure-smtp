@@ -11,9 +11,11 @@ on:
 
 jobs:
   assets:
+    # Runs only after the plugin is live on WordPress.org (repository variable WPORG_DEPLOY = true).
+    if: vars.WPORG_DEPLOY == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: 10up/action-wordpress-plugin-asset-update@stable
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}

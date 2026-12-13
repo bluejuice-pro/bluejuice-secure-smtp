@@ -4,6 +4,8 @@
 # Required repository secrets (Settings → Secrets and variables → Actions):
 #   SVN_USERNAME – your WordPress.org user name
 #   SVN_PASSWORD – the SVN password from https://profiles.wordpress.org/me/profile/edit/group/3/?screen=svn-password
+# Required repository variable (Settings → Secrets and variables → Actions → Variables):
+#   WPORG_DEPLOY = true – set it once the plugin has been approved on WordPress.org.
 name: Deploy to WordPress.org
 
 on:
@@ -12,11 +14,12 @@ on:
 
 jobs:
   deploy:
+    if: vars.WPORG_DEPLOY == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Check that tag, plugin header and Stable tag match
         run: |
