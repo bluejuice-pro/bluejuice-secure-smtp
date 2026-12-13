@@ -107,6 +107,18 @@ final class Smtp_Transport extends SMTP {
 		$this->advertised_mechanisms = array();
 		$this->tls_info              = array();
 
+		// Re-applied here because another plugin may change PHPMailer::$SMTPOptions after us.
+		$options        = is_array( $options ) ? $options : array();
+		$options['ssl'] = array_merge(
+			isset( $options['ssl'] ) && is_array( $options['ssl'] ) ? $options['ssl'] : array(),
+			array(
+				'verify_peer'       => true,
+				'verify_peer_name'  => true,
+				'allow_self_signed' => false,
+				'crypto_method'     => STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT | STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT,
+			)
+		);
+
 		return parent::connect( $host, $port, $timeout, $options );
 	}
 

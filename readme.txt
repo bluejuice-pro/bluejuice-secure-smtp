@@ -14,6 +14,15 @@ Send WordPress email through any SMTP server with TLS-only PLAIN/LOGIN or OAuth 
 
 Bluejuice Secure SMTP replaces PHP mail() with authenticated SMTP and is built around one rule: credentials are only ever sent inside a verified, modern TLS connection.
 
+**How it differs from other SMTP plugins**
+
+Most SMTP plugins only set PHPMailer's options. PHPMailer, bundled with WordPress, then picks the authentication mechanism itself: it prefers CRAM-MD5 and falls back to it when the requested mechanism is not offered, and the connection settings can be weakened by a single option or another plugin. Bluejuice Secure SMTP replaces PHPMailer's SMTP transport with a hardened one that:
+
+* reads the negotiated TLS version from the socket and refuses to send any credential below TLS 1.2 – even if the settings or another plugin say otherwise;
+* filters the server's mechanism list, so CRAM-MD5 and DIGEST-MD5 can never be chosen, including PHPMailer's automatic fallback;
+* re-applies certificate and host name verification after every filter, so it cannot be switched off;
+* uses OAuth 2.0 with your own Microsoft or Google app registration – no vendor relay server, no tokens passing through a third party.
+
 **Security by design**
 
 * Passwords and tokens are sent only after TLS 1.2 or TLS 1.3 has been negotiated. The plugin checks the negotiated protocol itself before authenticating.
