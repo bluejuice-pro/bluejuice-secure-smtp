@@ -246,7 +246,16 @@ final class Mailer {
 		if ( '' === $configured ) {
 			return $from;
 		}
-		if ( $this->settings->flag( 'force_from_email' ) || str_starts_with( strtolower( $from ), 'wordpress@' ) ) {
+		if ( $this->settings->flag( 'force_from_email' ) ) {
+			return $configured;
+		}
+
+		// Match the default address built by wp_mail(), including on multisite.
+		$host = (string) wp_parse_url( network_home_url(), PHP_URL_HOST );
+		if ( str_starts_with( $host, 'www.' ) ) {
+			$host = substr( $host, 4 );
+		}
+		if ( 0 === strcasecmp( $from, 'wordpress@' . $host ) ) {
 			return $configured;
 		}
 
